@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الأسئلة الشائعة | منصة الذكاء والأمن السيبراني</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet" />
+
+<style>
+:root {
+  --color-primary: #00ffff;
+  --color-primary-dark: #00bfbf;
+  --color-bg-light: #e0f7fa;
+  --color-bg-dark: #0b1a24;
+  --color-text-light: #0a0a0a;
+  --color-text-dark: #e0f7fa;
+  --transition-fast: 0.25s ease-in-out;
+  --shadow-glow: 0 0 25px var(--color-primary);
+}
+
+body {
+  margin: 0;
+  font-family: 'Cairo';
+  background: var(--color-bg-dark);
+  color: var(--color-text-dark);
+  transition: .3s;
+}
+
+body.light-mode {
+  background: var(--color-bg-light);
+  color: var(--color-text-light);
+}
+
+/* خلفية Cyber */
+.cyber-lines {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(90deg, var(--color-primary) 1px, transparent 1px),
+    linear-gradient(var(--color-primary) 1px, transparent 1px);
+  background-size: 80px 80px;
+  opacity: 0.06;
+  animation: moveLines 140s linear infinite;
+  z-index: -3;
+}
+@keyframes moveLines {
+  from {background-position: 0 0;}
+  to {background-position: 2000px 2000px;}
+}
+
+/* الهيدر */
+header {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  background: rgba(0,0,0,0.55);
+  border-bottom: 2px solid var(--color-primary);
+  box-shadow: 0 0 30px var(--color-primary);
+}
+header h1 {
+  margin: 0;
+  font-size: 3rem;
+  color: var(--color-primary);
+  text-shadow: 0 0 20px var(--color-primary);
+}
+
+/* النافبار */
+nav {
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(15px);
+  padding: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+nav a {
+  color: var(--color-primary);
+  text-decoration: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 14px;
+  transition: .3s;
+  font-weight: bold;
+}
+nav a:hover,
+nav a.active {
+  background: var(--color-primary);
+  color: #000;
+  box-shadow: var(--shadow-glow);
+}
+
+/* المحتوى */
+main {
+  max-width: 900px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background: rgba(0,0,0,0.55);
+  border-radius: 25px;
+  box-shadow: 0 0 40px var(--color-primary);
+}
+
+h2 {
+  color: var(--color-primary);
+  text-shadow: 0 0 15px var(--color-primary);
+  font-size: 2.3rem;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* عناصر الأسئلة */
+.faq-item {
+  background: rgba(0,65,85,0.8);
+  padding: 1rem;
+  border-radius: 16px;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 0 20px #00ffff55;
+}
+.faq-item h3 {
+  margin: 0;
+  cursor: pointer;
+  padding: 0.8rem;
+  background: rgba(0,130,150,0.7);
+  border-radius: 12px;
+  position: relative;
+}
+.faq-item h3::after {
+  content: "▼";
+  position: absolute;
+  left: 10px;
+  transition: .3s;
+}
+.faq-item.active h3::after {
+  transform: rotate(180deg);
+}
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: .35s;
+  padding: 0 0.5rem;
+}
+.faq-item.active .faq-answer {
+  max-height: 300px;
+  padding: 1rem 0.5rem;
+}
+
+/* زر الوضع الليلي */
+#toggleModeBtn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  padding: 0.7rem 1.2rem;
+  background: var(--color-primary);
+  color: #000;
+  font-weight: bold;
+  border-radius: 18px;
+  border: none;
+  cursor: pointer;
+  z-index: 300;
+}
+</style>
+</head>
+
+<body>
+
+<div class="cyber-lines"></div>
+
+<button id="toggleModeBtn">وضع النهار</button>
+
+<header>
+  <h1>الأسئلة الشائعة</h1>
+</header>
+
+<nav>
+  <a href="index.html">الرئيسية</a>
+  <a href="ai.html">الذكاء الاصطناعي</a>
+  <a href="cybersecurity.html">الأمن السيبراني</a>
+  <a href="risks.html">مخاطر الإنترنت</a>
+  <a href="deep-learning.html">التعلم العميق</a>
+  <a href="cyber-attacks.html">تحليل الهجمات</a>
+  <a href="protection-tips.html">نصائح الحماية</a>
+  <a href="tech-news.html">أخبار التقنية</a>
+  <a href="blog.html">المدونة</a>
+
+  <a href="chatbot.html">الشات بوت</a>
+  <a href="contact.html">تواصل</a>
+  <a href="faq.html" class="active">الأسئلة الشائعة</a>
+  <a href="interactive-questions.html">الأسئلة التفاعلية</a>
+</nav>
+
+<main>
+  <h2>أهم الأسئلة الشائعة</h2>
+
+  <div class="faq-item">
+    <h3>ما هو الذكاء الاصطناعي؟</h3>
+    <div class="faq-answer">
+      <p>هو مجال يهدف إلى إنشاء أنظمة تستطيع التفكير والتعلم واتخاذ القرارات مثل البشر.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <h3>كيف أحمي حساباتي من الاختراق؟</h3>
+    <div class="faq-answer">
+      <p>استخدم كلمات مرور قوية، المصادقة الثنائية، وتجنب الروابط المشبوهة.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <h3>ما هي أشهر مخاطر الإنترنت؟</h3>
+    <div class="faq-answer">
+      <p>التصيد، الاختراق، البرمجيات الخبيثة، سرقة الهوية.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <h3>هل الذكاء الاصطناعي خطير؟</h3>
+    <div class="faq-answer">
+      <p>لا، لكنه يصبح خطيرًا إذا تم استخدامه بشكل سيء أو دون ضوابط.</p>
+    </div>
+  </div>
+</main>
+
+<script>
+/* فتح/غلق الأسئلة */
+document.querySelectorAll(".faq-item h3").forEach(q => {
+  q.onclick = () => q.parentElement.classList.toggle("active");
+});
+
+/* الوضع الليلي */
+const btn = document.getElementById("toggleModeBtn");
+btn.onclick = () => {
+  document.body.classList.toggle("light-mode");
+  btn.textContent = document.body.classList.contains("light-mode")
+    ? "وضع الليل" : "وضع النهار";
+};
+</script>
+
+</body>
+</html>
+
+
+
+

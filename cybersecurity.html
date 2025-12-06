@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>الأمن السيبراني | منصة الذكاء والأمن السيبراني</title>
+<!-- ربط Font Awesome للأيقونات -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<style>
+  body {
+    margin: 0; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a1a, #004d40, #00796b);
+    color: #e0f2f1; 
+    direction: rtl;
+    line-height: 1.7;
+    scroll-behavior: smooth;
+  }
+  header {
+    padding: 2rem 1rem; 
+    text-align: center; 
+    background: rgba(0,0,0,0.75);
+    box-shadow: 0 0 15px #00bfa5;
+  }
+  header h1 {
+    font-size: 2.8rem; 
+    color: #00bfa5; 
+    margin: 0;
+    text-shadow: 0 0 12px #00bfa5;
+  }
+  nav {
+    background: #00332fcc; 
+    padding: 0.6rem 1rem;
+    display: flex; 
+    justify-content: center; 
+    gap: 15px; 
+    flex-wrap: wrap;
+  }
+  nav a {
+    color: #aaffaa; 
+    text-decoration: none;
+    font-weight: 600; 
+    padding: 0.6rem 1.2rem; 
+    border-radius: 10px;
+    transition: 
+      background-color 0.3s ease,
+      color 0.3s ease,
+      box-shadow 0.3s ease;
+    box-shadow: inset 0 0 0 transparent;
+    position: relative;
+  }
+  nav a.active, nav a:hover {
+    background: #00bfa5;
+    color: #00332f;
+    box-shadow: 0 0 15px #00bfa5;
+  }
+  nav a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0; right: 0;
+    margin: auto;
+    width: 30px;
+    height: 4px;
+    background: #00bfa5;
+    border-radius: 2px;
+  }
+  main {
+    max-width: 900px; 
+    margin: 2rem auto; 
+    padding: 1.5rem 2rem;
+    background: rgba(0,0,0,0.6); 
+    border-radius: 15px;
+    box-shadow: 0 0 30px #00bfa5aa;
+  }
+  h2 {
+    color: #00bfa5; 
+    margin-bottom: 1rem; 
+    border-bottom: 3px solid #00bfa5;
+    padding-bottom: 0.5rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 i {
+    color: #00e6c1;
+  }
+  p {
+    font-size: 1.15rem;
+    color: #b2dfdb;
+    margin-bottom: 1.4rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  p.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  ul {
+    list-style: inside disc;
+    color: #a5d6a7;
+    font-size: 1.1rem;
+    margin-left: 1rem;
+    margin-bottom: 2rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  ul.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  ul li {
+    margin-bottom: 0.7rem;
+    transition: color 0.3s;
+  }
+  ul li:hover {
+    color: #80cbc4;
+    cursor: default;
+  }
+  footer {
+    text-align: center; 
+    padding: 1rem;
+    background: #00332fcc; 
+    color: #aaffaa; 
+    font-size: 0.9rem;
+    box-shadow: inset 0 1px 5px #004d40;
+    margin-top: 3rem;
+  }
+  /* زر العودة للأعلى */
+  #backToTop {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    background: #00bfa5;
+    color: #00332f;
+    border: none;
+    border-radius: 50%;
+    padding: 0.6rem 0.7rem;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 0 15px #00bfa5;
+    display: none;
+    transition: background-color 0.3s ease;
+    z-index: 1000;
+  }
+  #backToTop:hover {
+    background-color: #00e6c1;
+  }
+
+  /* تصميم قسم الأسئلة التفاعلية */
+  #interactive-questions {
+    margin-top: 3rem;
+  }
+  .question {
+    background: rgba(0,0,0,0.7);
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: 0 0 20px #00bfa5aa;
+  }
+  .question h3 {
+    margin: 0 0 1rem 0;
+    color: #00e6c1;
+  }
+  .options {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .options li {
+    margin-bottom: 0.8rem;
+  }
+  .options button {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    font-size: 1.1rem;
+    border: 2px solid #00bfa5;
+    border-radius: 10px;
+    background: transparent;
+    color: #aaffaa;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+  }
+  .options button:hover {
+    background-color: #00bfa5;
+    color: #00332f;
+  }
+  .options button.correct {
+    background-color: #4caf50;
+    color: white;
+    border-color: #4caf50;
+    cursor: default;
+  }
+  .options button.incorrect {
+    background-color: #e53935;
+    color: white;
+    border-color: #e53935;
+    cursor: default;
+  }
+  .feedback {
+    margin-top: 0.5rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  @media (max-width: 600px) {
+    main {
+      margin: 1rem;
+      padding: 1rem;
+    }
+    nav {
+      gap: 8px;
+      padding: 0.4rem 0.5rem;
+    }
+    nav a {
+      padding: 0.4rem 0.8rem;
+      font-size: 0.9rem;
+    }
+    header h1 {
+      font-size: 2rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>الأمن السيبراني</h1>
+</header>
+
+<nav>
+  <a href="index.html">الرئيسية</a>
+  <a href="ai.html">الذكاء الاصطناعي</a>
+  <a href="cybersecurity.html" class="active">الأمن السيبراني</a>
+  <a href="risks.html">مخاطر الإنترنت</a>
+  <a href="deep-learning.html">التعلم العميق</a>
+  <a href="cyber-attacks.html">تحليل الهجمات</a>
+  <a href="protection-tips.html">نصائح الحماية</a>
+  <a href="tech-news.html">أخبار التقنية</a>
+  <a href="blog.html">المدونة</a>
+  <a href="videos.html">الفيديوهات</a>
+  <a href="chatbot.html">الشات بوت</a>
+  <a href="contact.html">تواصل</a>
+  <a href="faq.html">الأسئلة الشائعة</a> 
+  <a href="interactive-questions.html">الأسئلة التفاعلية</a>
+</nav>
+
+<main>
+  <h2><i class="fas fa-shield-alt"></i> مفهوم الأمن السيبراني</h2>
+  <p>
+    الأمن السيبراني هو مجموعة من التقنيات والممارسات التي تهدف إلى حماية الأنظمة والشبكات والبيانات من الهجمات الرقمية والاختراقات والسرقة.
+  </p>
+  <h2><i class="fas fa-exclamation-triangle"></i> أهمية الأمن السيبراني</h2>
+  <p>
+    مع تزايد الاعتماد على التكنولوجيا والإنترنت، أصبح الأمن السيبراني أمرًا حيويًا لحماية المعلومات الشخصية والمالية، وضمان استمرارية الأعمال وتقليل المخاطر الرقمية.
+  </p>
+  <h2><i class="fas fa-lock"></i> أهم أساليب الحماية</h2>
+  <ul>
+    <li>تحديث البرمجيات باستمرار</li>
+    <li>استخدام جدران الحماية وأنظمة الكشف عن الاختراق</li>
+    <li>التشفير وحماية البيانات الحساسة</li>
+    <li>توعية المستخدمين وتدريبهم على السلامة الرقمية</li>
+  </ul>
+
+  <!-- قسم الأسئلة التفاعلية -->
+  <section id="interactive-questions">
+    <h2><i class="fas fa-question-circle"></i> أسئلة تفاعلية عن الأمن السيبراني</h2>
+    
+    <div class="question" data-correct="1">
+      <h3>1. ما هو الهدف الرئيسي من الأمن السيبراني؟</h3>
+      <ul class="options">
+        <li><button>زيادة سرعة الإنترنت</button></li>
+        <li><button>حماية الأنظمة والبيانات من الهجمات الرقمية</button></li>
+        <li><button>تصميم المواقع الإلكترونية فقط</button></li>
+        <li><button>تحسين جودة الصور على الإنترنت</button></li>
+      </ul>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-correct="2">
+      <h3>2. أي من الخيارات التالية لا يعد من أساليب الحماية في الأمن السيبراني؟</h3>
+      <ul class="options">
+        <li><button>ترك كلمات المرور بدون تحديث</button></li>
+        <li><button>استخدام جدران الحماية وأنظمة الكشف عن الاختراق</button></li>
+        <li><button>مشاركة بيانات الدخول مع الآخرين</button></li>
+        <li><button>تجاهل تحديثات البرمجيات</button></li>
+      </ul>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-correct="0">
+      <h3>3. ماذا يعني التشفير في الأمن السيبراني؟</h3>
+      <ul class="options">
+        <li><button>تحويل البيانات إلى صيغة سرية يصعب قراءتها بدون مفتاح</button></li>
+        <li><button>حذف جميع البيانات من الجهاز</button></li>
+        <li><button>نشر البيانات على الإنترنت بدون حماية</button></li>
+        <li><button>فتح المواقع المحجوبة فقط</button></li>
+      </ul>
+      <div class="feedback"></div>
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  &copy; 2025 منصة الذكاء والأمن السيبراني. جميع الحقوق محفوظة.
+</footer>
+
+<button id="backToTop" aria-label="العودة للأعلى" title="العودة للأعلى"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+  // تأثير ظهور المحتوى عند التمرير
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, {
+    threshold: 0.2
+  });
+
+  document.querySelectorAll('p, ul').forEach(el => observer.observe(el));
+
+  // زر العودة للأعلى
+  const backToTopBtn = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 300) {
+      backToTopBtn.style.display = 'block';
+    } else {
+      backToTopBtn.style.display = 'none';
+    }
+  });
+  backToTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // تفاعل الأسئلة التفاعلية
+  document.querySelectorAll('.question').forEach(question => {
+    const buttons = question.querySelectorAll('button');
+    const feedback = question.querySelector('.feedback');
+    const correctIndex = parseInt(question.dataset.correct, 10);
+
+    buttons.forEach((button, index) => {
+      button.addEventListener('click', () => {
+        // منع التكرار بعد الاجابة
+        if (question.classList.contains('answered')) return;
+
+        question.classList.add('answered');
+
+        if(index === correctIndex) {
+          button.classList.add('correct');
+          feedback.textContent = "إجابة صحيحة! ✅";
+          feedback.style.color = '#4caf50';
+        } else {
+          button.classList.add('incorrect');
+          feedback.textContent = "إجابة خاطئة ❌، حاول مرة أخرى.";
+          feedback.style.color = '#e53935';
+          // تمييز الإجابة الصحيحة بعد اختيار خاطئ
+          buttons[correctIndex].classList.add('correct');
+        }
+        // تعطيل باقي الأزرار
+        buttons.forEach(btn => btn.disabled = true);
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
+

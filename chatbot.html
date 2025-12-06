@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>الشات بوت | منصة الذكاء والأمن السيبراني</title>
+<style>
+  body {
+    margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #220022, #440044, #660066);
+    color: #eee; direction: rtl;
+    display: flex; flex-direction: column; min-height: 100vh;
+  }
+  header {
+    padding: 2rem 1rem; text-align: center; background: rgba(0,0,0,0.75);
+    box-shadow: 0 0 15px #a0a;
+  }
+  header h1 {
+    font-size: 2.5rem; color: #a0a; margin: 0;
+    text-shadow: 0 0 10px #a0a;
+  }
+  nav {
+    background: #550055cc; padding: 0.5rem 1rem;
+    display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;
+  }
+  nav a {
+    color: #ddaaff; text-decoration: none;
+    font-weight: 600; padding: 0.5rem 1rem; border-radius: 10px;
+    transition: background 0.3s;
+  }
+  nav a.active, nav a:hover {
+    background: #a0a; color: #000; box-shadow: 0 0 15px #a0a;
+  }
+  main {
+    flex-grow: 1;
+    max-width: 700px; margin: 2rem auto; padding: 1rem;
+    background: rgba(0,0,0,0.7); border-radius: 15px;
+    box-shadow: 0 0 20px #a0a;
+    display: flex; flex-direction: column;
+  }
+  #chat-window {
+    flex-grow: 1;
+    background: #330033;
+    padding: 1rem;
+    border-radius: 10px;
+    overflow-y: auto;
+    color: #eee;
+    font-size: 1.1rem;
+  }
+  .message {
+    margin-bottom: 1rem;
+    max-width: 80%;
+    padding: 0.7rem 1rem;
+    border-radius: 15px;
+    clear: both;
+    opacity: 0;
+    animation: fadeInMsg 0.5s forwards;
+    position: relative;
+  }
+  @keyframes fadeInMsg {
+    to {opacity: 1;}
+  }
+  .user-message {
+    background: #a0a;
+    float: left;
+    text-align: left;
+    color: #fff;
+  }
+  .bot-message {
+    background: #660066;
+    float: right;
+    text-align: right;
+    color: #eee;
+  }
+  .timestamp {
+    font-size: 0.75rem;
+    color: #ccc;
+    position: absolute;
+    bottom: 3px;
+    right: 10px;
+    font-weight: 300;
+    user-select: none;
+  }
+  .user-message .timestamp {
+    right: auto;
+    left: 10px;
+    color: #e0ccee;
+  }
+  #input-area {
+    display: flex; margin-top: 1rem;
+  }
+  #user-input {
+    flex-grow: 1;
+    padding: 0.8rem 1rem;
+    border-radius: 15px;
+    border: none;
+    font-size: 1.1rem;
+  }
+  #send-btn {
+    background: #a0a;
+    border: none;
+    color: #fff;
+    padding: 0 1.5rem;
+    margin-left: 1rem;
+    border-radius: 15px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  #send-btn:hover {
+    background: #d0a0d0;
+  }
+  footer {
+    text-align: center; padding: 1rem;
+    background: #550055cc; color: #ddaaff; font-size: 0.9rem;
+    box-shadow: inset 0 1px 5px #a0a055;
+    margin-top: auto;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>الشات بوت</h1>
+</header>
+
+<nav>
+  <a href="index.html">الرئيسية</a>
+  <a href="ai.html">الذكاء الاصطناعي</a>
+  <a href="cybersecurity.html">الأمن السيبراني</a>
+  <a href="risks.html">مخاطر الإنترنت</a>
+  <a href="deep-learning.html">التعلم العميق</a>
+  <a href="cyber-attacks.html">تحليل الهجمات</a>
+  <a href="protection-tips.html">نصائح الحماية</a>
+  <a href="tech-news.html">أخبار التقنية</a>
+  <a href="blog.html">المدونة</a>
+
+  <a href="chatbot.html" class="active">الشات بوت</a>
+  <a href="contact.html">تواصل</a>
+    <a href="faq.html" class="active">الأسئلة الشائعة</a>
+      <a href="interactive-questions.html" class="active">الأسئلة التفاعلية</a>
+</nav>
+
+<main>
+  <div id="chat-window"></div>
+  <div id="input-area">
+    <input type="text" id="user-input" placeholder="اكتب رسالتك هنا..." autofocus autocomplete="off" />
+    <button id="send-btn">إرسال</button>
+  </div>
+</main>
+
+<footer>
+  &copy; 2025 منصة الذكاء والأمن السيبراني. جميع الحقوق محفوظة.
+</footer>
+
+<script>
+  const chatWindow = document.getElementById('chat-window');
+  const userInput = document.getElementById('user-input');
+  const sendBtn = document.getElementById('send-btn');
+
+  // تحميل المحادثة المحفوظة من localStorage عند فتح الصفحة
+  function loadChat() {
+    const savedChat = localStorage.getItem('chatHistory');
+    if (savedChat) {
+      const messages = JSON.parse(savedChat);
+      messages.forEach(msg => appendMessage(msg.text, msg.sender, false, msg.time));
+    }
+  }
+
+  // حفظ المحادثة في localStorage
+  function saveChat() {
+    const messages = [];
+    chatWindow.querySelectorAll('.message').forEach(msgDiv => {
+      messages.push({
+        text: msgDiv.querySelector('.text').textContent,
+        sender: msgDiv.classList.contains('user-message') ? 'user' : 'bot',
+        time: msgDiv.querySelector('.timestamp').textContent
+      });
+    });
+    localStorage.setItem('chatHistory', JSON.stringify(messages));
+  }
+
+  // تنسيق الوقت (ساعات:دقائق)
+  function getCurrentTime() {
+    const d = new Date();
+    let h = d.getHours();
+    let m = d.getMinutes();
+    h = h < 10 ? '0' + h : h;
+    m = m < 10 ? '0' + m : m;
+    return h + ':' + m;
+  }
+
+  // إضافة رسالة جديدة للواجهة
+  function appendMessage(text, sender, save = true, time = null) {
+    const msgDiv = document.createElement('div');
+    msgDiv.classList.add('message', sender === 'user' ? 'user-message' : 'bot-message');
+
+    const textSpan = document.createElement('span');
+    textSpan.className = 'text';
+    textSpan.textContent = text;
+
+    const timeSpan = document.createElement('span');
+    timeSpan.className = 'timestamp';
+    timeSpan.textContent = time || getCurrentTime();
+
+    msgDiv.appendChild(textSpan);
+    msgDiv.appendChild(timeSpan);
+
+    chatWindow.appendChild(msgDiv);
+    chatWindow.scrollTop = chatWindow.scrollHeight;
+
+    if(save) saveChat();
+  }
+
+  // الردود المتقدمة مع تنويع الردود
+  function botReply(userText) {
+    const text = userText.toLowerCase();
+
+    // مجموعة الردود مع احتمالات متعددة لكل كلمة مفتاحية
+    const responses = [
+      { keywords: ['السلام', 'مرحبا', 'اهلا'], 
+        replies: [
+          'وعليكم السلام! كيف يمكنني مساعدتك اليوم؟',
+          'مرحباً! كيف يمكنني مساعدتك؟',
+          'أهلاً بك! كيف يمكنني خدمتك؟'
+        ]
+      },
+      { keywords: ['الذكاء الاصطناعي', 'ai'], 
+        replies: [
+          'الذكاء الاصطناعي هو فرع من علوم الحاسوب يهدف إلى إنشاء أنظمة قادرة على أداء مهام تتطلب ذكاءً بشريًا.',
+          'الذكاء الاصطناعي يستخدم لتحليل البيانات واتخاذ القرارات بشكل ذكي.',
+          'يمكن للذكاء الاصطناعي تحسين حياتنا عبر أتمتة العديد من العمليات.'
+        ]
+      },
+      { keywords: ['الأمن السيبراني', 'cybersecurity'], 
+        replies: [
+          'الأمن السيبراني يعني حماية الأجهزة والأنظمة من الهجمات الإلكترونية والاختراقات.',
+          'حماية معلوماتك الشخصية مهمة جداً في عالم الأمن السيبراني.',
+          'الأمن السيبراني يساعد على تأمين البنية التحتية الرقمية من التهديدات.'
+        ]
+      },
+      { keywords: ['مخاطر الإنترنت', 'مخاطر الانترنت', 'الإنترنت'], 
+        replies: [
+          'من مخاطر الإنترنت: الاختراق، سرقة الهوية، التصيد الاحتيالي، والبرمجيات الخبيثة.',
+          'يجب توخي الحذر من الروابط المشبوهة لحماية نفسك من مخاطر الإنترنت.',
+          'استخدام برامج الحماية والتحديثات المنتظمة يقلل من مخاطر الإنترنت.'
+        ]
+      },
+      { keywords: ['كيف', 'ماذا', 'لماذا', 'متى'], 
+        replies: [
+          'هل يمكنك توضيح سؤالك أكثر لكي أساعدك بشكل أفضل؟',
+          'يرجى إعطائي تفاصيل إضافية لأتمكن من مساعدتك.',
+          'كيف يمكنني مساعدتك في هذا الموضوع؟'
+        ]
+      },
+      { keywords: ['نصائح', 'حماية', 'كيفية الحماية'], 
+        replies: [
+          'أنصح باستخدام كلمات مرور قوية، تحديث البرامج بانتظام، وعدم الضغط على روابط مشبوهة.',
+          'تفعيل التحقق بخطوتين يزيد من أمان حساباتك.',
+          'حافظ على تحديث نظام التشغيل وبرامجك دائماً للحماية من الثغرات.'
+        ]
+      },
+      { keywords: ['شكرا', 'شكرًا', 'متشكر'], 
+        replies: [
+          'على الرحب والسعة! أنا هنا للمساعدة دائماً.',
+          'شكراً لك! سعيد بمساعدتك.',
+          'العفو! لا تتردد في السؤال.'
+        ]
+      }
+    ];
+
+    for (const resp of responses) {
+      for (const kw of resp.keywords) {
+        if (text.includes(kw)) {
+          // نختار رد عشوائي من الاحتمالات
+          const chosenReply = resp.replies[Math.floor(Math.random() * resp.replies.length)];
+          return chosenReply;
+        }
+      }
+    }
+
+    return 'آسف، لم أفهم طلبك. هل يمكنك إعادة صياغة السؤال؟';
+  }
+
+  // حدث إرسال الرسالة
+  sendBtn.addEventListener('click', () => {
+    const text = userInput.value.trim();
+    if (!text) return;
+    appendMessage(text, 'user');
+    userInput.value = '';
+    setTimeout(() => {
+      const reply = botReply(text);
+      appendMessage(reply, 'bot');
+    }, 800);
+  });
+
+  // دعم الضغط على Enter للإرسال
+  userInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+      sendBtn.click();
+    }
+  });
+
+  // تحميل المحادثة عند بداية الصفحة
+  loadChat();
+
+</script>
+
+</body>
+</html>
+

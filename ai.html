@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>الذكاء الاصطناعي | منصة الذكاء والأمن السيبراني</title>
+
+<style>
+  body {
+    margin: 0; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #001f3f, #003366, #004080);
+    color: #eee; 
+    direction: rtl;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  header {
+    padding: 2rem 1rem; 
+    text-align: center; 
+    background: rgba(0,0,0,0.75);
+    box-shadow: 0 0 15px #0ff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  header h1 {
+    font-size: 2.5rem; 
+    color: #0ff; 
+    margin: 0;
+    text-shadow: 0 0 10px #0ff;
+    letter-spacing: 1px;
+    animation: fadeInDown 1s ease forwards;
+  }
+
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  nav {
+    background: #002244cc; 
+    padding: 0.5rem 1rem;
+    display: flex; 
+    justify-content: center; 
+    gap: 15px; 
+    flex-wrap: wrap;
+    box-shadow: 0 0 15px #0ff;
+  }
+
+  nav a {
+    color: #88ffff; 
+    text-decoration: none;
+    font-weight: 600; 
+    padding: 0.5rem 1rem; 
+    border-radius: 10px;
+    transition: background 0.3s, transform 0.3s;
+  }
+
+  nav a:hover {
+    background: #0ff; 
+    color: #000; 
+    transform: translateY(-3px);
+  }
+
+  nav .active {
+    background: #0ff;
+    color: #000;
+  }
+
+  #news-ticker {
+    background: #003355;
+    color: #66e0ff;
+    padding: 0.7rem 1rem;
+    font-weight: 600;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+    font-size: 1rem;
+  }
+
+  #news-ticker span {
+    display: inline-block;
+    padding-left: 100%;
+    animation: ticker 20s linear infinite;
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  main {
+    max-width: 960px; 
+    margin: 2rem auto; 
+    padding: 1.5rem;
+    background: rgba(0,0,0,0.65); 
+    border-radius: 20px;
+    box-shadow: 0 0 20px #0ff;
+  }
+
+  h2 {
+    color: #0ff; 
+    margin-bottom: 1.5rem; 
+    border-bottom: 3px solid #0ff;
+    padding-bottom: 0.5rem;
+    font-size: 2rem;
+    text-shadow: 0 0 10px #0ff;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .card {
+    background: rgba(0, 51, 102, 0.8);
+    border-radius: 15px;
+    padding: 1rem 1.2rem;
+    box-shadow: 0 0 15px #0ff;
+    transition: 0.3s;
+  }
+
+  .card:hover {
+    background: rgba(0, 102, 204, 0.9);
+    transform: translateY(-8px);
+    box-shadow: 0 0 30px #33ccff;
+  }
+
+  .quiz-box {
+    background: rgba(0, 0, 0, 0.75);
+    border: 2px solid #0ff;
+    padding: 1rem;
+    border-radius: 15px;
+    margin-top: 2rem;
+    box-shadow: 0 0 20px #0ff;
+  }
+
+  .question {
+    margin-bottom: 1.3rem;
+    font-size: 1.2rem;
+    color: #88ffff;
+  }
+
+  .quiz-btn {
+    padding: 0.7rem 1rem;
+    border: none;
+    background: #0ff;
+    color: #000;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .quiz-btn:hover {
+    background: #66e0ff;
+    transform: scale(1.05);
+  }
+
+  #results {
+    margin-top: 2rem;
+    padding: 1rem;
+    background: rgba(0,0,0,0.6);
+    border-left: 5px solid #0ff;
+    display: none;
+  }
+
+  footer {
+    text-align: center; 
+    padding: 1rem;
+    background: #002244cc; 
+    color: #88ffff; 
+    font-size: 0.9rem;
+    margin-top: 3rem;
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>الذكاء الاصطناعي</h1>
+</header>
+
+<nav>
+  <a href="index.html">الرئيسية</a>
+  <a href="ai.html" class="active">الذكاء الاصطناعي</a>
+  <a href="cybersecurity.html">الأمن السيبراني</a>
+  <a href="risks.html">مخاطر الإنترنت</a>
+  <a href="deep-learning.html">التعلم العميق</a>
+  <a href="cyber-attacks.html">تحليل الهجمات</a>
+  <a href="protection-tips.html">نصائح الحماية</a>
+  <a href="tech-news.html">أخبار التقنية</a>
+  <a href="blog.html">المدونة</a>
+  <a href="videos.html">الفيديوهات</a>
+  <a href="chatbot.html">الشات بوت</a>
+  <a href="contact.html">تواصل</a>
+</nav>
+
+<!-- شريط الأخبار -->
+<div id="news-ticker">
+  <span>
+    آخر تطورات الذكاء الاصطناعي • نماذج متقدمة للغة • ابتكارات الروبوتات • تحديث يومي
+  </span>
+</div>
+
+<main>
+
+  <h2>ما هو الذكاء الاصطناعي؟</h2>
+  <p>
+    الذكاء الاصطناعي هو مجال يهدف إلى تمكين الأجهزة من تنفيذ مهام تتطلب ذكاءً مشابهًا للإنسان مثل التحليل والتعلم واتخاذ القرار.
+  </p>
+
+  <h2>تطبيقات الذكاء الاصطناعي</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>📊 تحليل البيانات</h3>
+      <p>معالجة كميات ضخمة من البيانات للحصول على رؤى دقيقة.</p>
+    </div>
+    <div class="card">
+      <h3>🖼️ التعرف على الصور</h3>
+      <p>فهم الصور والوجوه والأشياء داخل المشاهد.</p>
+    </div>
+    <div class="card">
+      <h3>🤖 الروبوتات الذكية</h3>
+      <p>روبوتات قادرة على اتخاذ قرارات والتفاعل مع البيئة.</p>
+    </div>
+    <div class="card">
+      <h3>💬 الشات بوت</h3>
+      <p>أنظمة تفاعلية تتواصل مع البشر تلقائيًا.</p>
+    </div>
+  </div>
+
+  <!-- ⭕ قسم الأسئلة اليومية ⭕
+
+  -->
+  <h2>اختبار اليوم – أسئلة تتغير يومياً</h2>
+
+  <div class="quiz-box">
+    <form id="quizForm"></form>
+    <button class="quiz-btn" onclick="submitQuiz()">عرض النتيجة</button>
+  </div>
+
+  <div id="results"></div>
+
+</main>
+
+<footer>
+  © 2025 منصة الذكاء والأمن السيبراني. جميع الحقوق محفوظة.
+</footer>
+
+<script>
+  // أسئلة تتجدد يومياً
+  const questionsBank = [
+    {
+      q: "ما هو الهدف الأساسي من خوارزميات التعلم العميق؟",
+      a: ["تحليل الصور فقط", "محاكاة شبكة عقل الإنسان", "تخزين البيانات", "تسريع الحواسيب"],
+      correct: 1,
+      explain: "التعلم العميق مستوحى من طريقة عمل الشبكات العصبية بالدماغ."
+    },
+    {
+      q: "أي من التالي يعتبر مثالاً على الذكاء الاصطناعي التفاعلي؟",
+      a: ["حاسبة عادية", "روبوت محادثة ذكي", "ملف PDF", "برنامج الرسم"],
+      correct: 1,
+      explain: "الشات بوت يفهم النص ويرد تلقائياً."
+    },
+    {
+      q: "ما هو العنصر الأهم لتدريب نماذج الذكاء الاصطناعي؟",
+      a: ["البيانات", "الطابعة", "الإنترنت", "الماوس"],
+      correct: 0,
+      explain: "البيانات هي الوقود الأساسي للنماذج."
+    },
+    {
+      q: "أي تقنية تساعد في تحسين دقة التنبؤ للنماذج؟",
+      a: ["زيادة حجم البيانات", "تقليل المعالج", "إطفاء الجهاز", "نقل الملفات"],
+      correct: 0,
+      explain: "كلما زادت البيانات زادت دقة التنبؤ."
+    },
+    {
+      q: "ما هو معنى مصطلح Machine Learning؟",
+      a: ["تعليم الجهاز البرمجة", "قدرة الأنظمة على التعلم من البيانات", "تعليم الإنسان الآلة", "زيادة سرعة الإنترنت"],
+      correct: 1,
+      explain: "التعلم الآلي يعني التعلم المبني على البيانات."
+    }
+  ];
+
+  // اختيار 5 أسئلة مختلفة يومياً
+  function getDailyQuestions() {
+    const today = new Date().getDate();
+    const selected = [];
+
+    for (let i = 0; i < 5; i++) {
+      selected.push(questionsBank[(today + i) % questionsBank.length]);
+    }
+    return selected;
+  }
+
+  // عرض الأسئلة
+  const quizForm = document.getElementById("quizForm");
+  const todaysQuestions = getDailyQuestions();
+
+  todaysQuestions.forEach((q, i) => {
+    const block = document.createElement("div");
+    block.className = "question";
+    block.innerHTML = `
+      <p><strong>سؤال ${i + 1}:</strong> ${q.q}</p>
+      ${q.a.map((ans, idx) => `
+        <label>
+          <input type="radio" name="q${i}" value="${idx}">
+          ${ans}
+        </label><br>
+      `).join("")}
+    `;
+    quizForm.appendChild(block);
+  });
+
+  // عند الضغط على "عرض النتيجة"
+  function submitQuiz() {
+    let score = 0;
+    let output = "<h3>نتيجة الاختبار:</h3>";
+
+    todaysQuestions.forEach((q, i) => {
+      const answer = document.querySelector(`input[name="q${i}"]:checked`);
+      if (answer && Number(answer.value) === q.correct) score++;
+
+      output += `
+        <p><strong>سؤال ${i+1}:</strong> ${q.q}<br>
+        <span style="color:#0f0">الإجابة الصحيحة: ${q.a[q.correct]}</span><br>
+        <span style="color:#aaa">الشرح: ${q.explain}</span></p>
+      `;
+    });
+
+    output += `<h3>النتيجة النهائية: ${score} / ${todaysQuestions.length}</h3>`;
+
+    document.getElementById("results").innerHTML = output;
+    document.getElementById("results").style.display = "block";
+  }
+</script>
+
+</body>
+</html>
+
+

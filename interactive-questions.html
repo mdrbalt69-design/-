@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>صفحة الأسئلة التفاعلية | منصة الذكاء والأمن السيبراني</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<style>
+  body {
+    margin: 0; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #eee; 
+    direction: rtl;
+    line-height: 1.7;
+    scroll-behavior: smooth;
+  }
+
+  header {
+    padding: 2rem 1rem; 
+    text-align: center; 
+    background: rgba(0,0,0,0.75);
+    box-shadow: 0 0 15px #00ffff;
+  }
+
+  header h1 {
+    font-size: 2.8rem; 
+    color: #00ffff;  
+    margin: 0;
+    text-shadow: 0 0 15px #00ffff;
+  }
+
+  nav {
+    background: #111a22cc; 
+    padding: 0.6rem 1rem;
+    display: flex; 
+    justify-content: center; 
+    gap: 15px; 
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    color: #88ffff; 
+    text-decoration: none;
+    font-weight: 600; 
+    padding: 0.6rem 1.2rem; 
+    border-radius: 10px;
+    transition: 0.3s ease;
+  }
+
+  nav a.active, nav a:hover {
+    background: #00ffff;
+    color: #000;
+    box-shadow: 0 0 15px #00ffff;
+  }
+
+  main {
+    max-width: 900px; 
+    margin: 2rem auto; 
+    padding: 2rem;
+    background: rgba(0,0,0,0.7); 
+    border-radius: 20px;
+    box-shadow: 0 0 30px #00ffffaa;
+  }
+
+  h2 {
+    color: #00ffff; 
+    margin-bottom: 1rem; 
+    border-bottom: 3px solid #00ffff;
+    padding-bottom: 0.5rem;
+    font-weight: 700;
+  }
+
+  .question-block {
+    margin-bottom: 2rem;
+    padding: 1.3rem;
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    box-shadow: 0 0 10px #00ffff44;
+  }
+
+  label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    font-size: 1rem;
+    border-radius: 10px;
+    border: 2px solid #00ffff;
+    background: #002f3f;
+    color: #eee;
+    transition: 0.3s ease;
+  }
+
+  input[type="text"]:focus {
+    border-color: #00ffffdd;
+    outline: none;
+    box-shadow: 0 0 10px #00ffff99;
+  }
+
+  button.check-btn {
+    margin-top: 0.7rem;
+    padding: 0.6rem 1.4rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    background-color: #00ffff;
+    color: #000;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #00ffffaa;
+    transition: 0.3s ease;
+  }
+
+  button.check-btn:hover {
+    background-color: #33ffff;
+  }
+
+  .result {
+    margin-top: 0.7rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  .correct {
+    color: #4caf50;
+  }
+
+  .incorrect {
+    color: #f44336;
+  }
+
+  footer {
+    text-align: center; 
+    padding: 1rem;
+    background: #111a22cc; 
+    color: #88ffff; 
+    font-size: 0.9rem;
+    box-shadow: inset 0 1px 5px #00ffff55;
+    margin-top: 3rem;
+  }
+
+  @media (max-width: 600px) {
+    main {
+      margin: 1rem;
+      padding: 1rem;
+      border-radius: 15px;
+    }
+    nav {
+      gap: 8px;
+    }
+    nav a {
+      padding: 0.4rem 0.8rem;
+      font-size: 0.9rem;
+    }
+    header h1 {
+      font-size: 2rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>الأسئلة التفاعلية</h1>
+</header>
+
+<nav>
+  <a href="index.html">الرئيسية</a>
+  <a href="ai.html">الذكاء الاصطناعي</a>
+  <a href="cybersecurity.html">الأمن السيبراني</a>
+  <a href="risks.html">مخاطر الإنترنت</a>
+  <a href="deep-learning.html">التعلم العميق</a>
+  <a href="cyber-attacks.html">تحليل الهجمات</a>
+  <a href="protection-tips.html">نصائح الحماية</a>
+  <a href="tech-news.html">أخبار التقنية</a>
+  <a href="blog.html">المدونة</a>
+  <a href="videos.html">الفيديوهات</a>
+  <a href="chatbot.html">الشات بوت</a>
+  <a href="contact.html">تواصل</a>
+  <a href="faq.html">الأسئلة الشائعة</a>
+  <a href="interactive-questions.html" class="active">الأسئلة التفاعلية</a>
+</nav>
+
+<main>
+  <h2><i class="fas fa-question-circle"></i> جاوب على الأسئلة التالية</h2>
+
+  <div class="question-block" data-answer="الأمن السيبراني">
+    <label for="q1">1. ما هو المجال الذي يهدف لحماية الأنظمة والشبكات من الهجمات؟</label>
+    <input type="text" id="q1" placeholder="اكتب إجابتك هنا" />
+    <button class="check-btn" onclick="checkAnswer(this)">تحقق</button>
+    <div class="result"></div>
+  </div>
+
+  <div class="question-block" data-answer="الذكاء الاصطناعي">
+    <label for="q2">2. ما هو المجال الذي يتيح للآلات تقليد الذكاء البشري؟</label>
+    <input type="text" id="q2" placeholder="اكتب إجابتك هنا" />
+    <button class="check-btn" onclick="checkAnswer(this)">تحقق</button>
+    <div class="result"></div>
+  </div>
+
+  <div class="question-block" data-answer="التشفير">
+    <label for="q3">3. ما اسم التقنية التي تحمي البيانات عن طريق تحويلها إلى رموز غير قابلة للقراءة؟</label>
+    <input type="text" id="q3" placeholder="اكتب إجابتك هنا" />
+    <button class="check-btn" onclick="checkAnswer(this)">تحقق</button>
+    <div class="result"></div>
+  </div>
+
+</main>
+
+<footer>
+  &copy; 2025 منصة الذكاء والأمن السيبراني. جميع الحقوق محفوظة.
+</footer>
+
+<script>
+function checkAnswer(button) {
+  const container = button.parentElement;
+  const input = container.querySelector("input").value.trim().toLowerCase();
+  const correct = container.getAttribute("data-answer").toLowerCase();
+  const output = container.querySelector(".result");
+
+  if (input === "") {
+    output.textContent = "الرجاء إدخال إجابة.";
+    output.className = "result incorrect";
+    return;
+  }
+
+  if (input === correct) {
+    output.textContent = "إجابة صحيحة ✔️";
+    output.className = "result correct";
+  } else {
+    output.textContent = "إجابة خاطئة! الإجابة الصحيحة: " + container.getAttribute("data-answer");
+    output.className = "result incorrect";
+  }
+}
+</script>
+
+</body>
+</html>
+

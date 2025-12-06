@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>تحليل الهجمات | منصة الذكاء والأمن السيبراني</title>
+<style>
+  /* تصميم الصفحة باللون الأحمر */
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #2c0000, #5a0000, #8b0000);
+    color: #f4cccc;
+    direction: rtl;
+    overflow-x: hidden;
+    position: relative;
+    scroll-behavior: smooth;
+  } 
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: -50%;
+    right: -50%;
+    width: 200vw;
+    height: 200vh;
+    background: radial-gradient(circle at center, #ff4c4c88 0%, transparent 70%);
+    animation: pulse 15s ease-in-out infinite;
+    z-index: -1;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.3; }
+    50% { transform: scale(1.1); opacity: 0.15; }
+  }
+
+  header {
+    padding: 2rem 1rem;
+    text-align: center;
+    background: rgba(70,0,0,0.8);
+    box-shadow: 0 0 15px #ff4c4caa;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  header h1 {
+    font-size: 2.8rem;
+    color: #ff4c4c;
+    margin: 0;
+    text-shadow: 0 0 15px #ff4c4c;
+    letter-spacing: 2px;
+    animation: slideDownFade 1.2s ease forwards;
+  }
+  header p {
+    font-size: 1.3rem;
+    margin-top: 0.5rem;
+    color: #f8bbbbcc;
+    opacity: 0;
+    animation: fadeIn 1.5s ease forwards 1.3s;
+  }
+
+  nav {
+    background: #330000cc;
+    padding: 0.5rem 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    box-shadow: 0 0 15px #ff4c4caa;
+  }
+  nav a {
+    color: #f77;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    transition: background 0.3s, transform 0.3s;
+  }
+  nav a.active,
+  nav a:hover {
+    background: #ff4c4c;
+    color: #fff;
+    box-shadow: 0 0 15px #ff4c4c;
+    transform: translateY(-3px);
+  }
+
+  main {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 1.5rem;
+    background: rgba(70,0,0,0.7);
+    border-radius: 20px;
+    box-shadow: 0 0 25px #ff4c4caa;
+    animation: fadeInUp 1.3s ease forwards;
+  }
+  h2 {
+    color: #ff4c4c;
+    margin-bottom: 1.5rem;
+    border-bottom: 3px solid #ff4c4c;
+    padding-bottom: 0.5rem;
+    font-size: 2.2rem;
+    text-shadow: 0 0 12px #ff4c4c;
+  }
+  p {
+    line-height: 1.7;
+    font-size: 1.2rem;
+    color: #f4cccc;
+    margin-bottom: 1rem;
+  }
+
+  /* بطاقات تحليل الهجمات */
+  .attack-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .attack-card {
+    background: #440000dd;
+    border-radius: 15px;
+    padding: 1.2rem 1rem;
+    box-shadow: 0 0 18px #ff4c4ccc;
+    transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(30px);
+    animation-fill-mode: forwards;
+  }
+  .attack-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+    animation: fadeInUp 0.7s ease forwards;
+  }
+  .attack-card:hover {
+    background: #ff4c4c44;
+    transform: translateY(-8px);
+    box-shadow: 0 0 40px #ff4c4cdd;
+  }
+  .attack-card img {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 6px #ff4c4c);
+  }
+  .attack-card h3 {
+    color: #ff6b6b;
+    margin: 0 0 0.5rem;
+    font-size: 1.4rem;
+    text-shadow: 0 0 8px #ff4c4c;
+  }
+  .attack-card p {
+    color: #f8bbbbcc;
+    font-size: 1rem;
+    margin: 0;
+  }
+
+  footer {
+    text-align: center;
+    padding: 1rem;
+    background: #330000cc;
+    color: #f77;
+    font-size: 0.9rem;
+    box-shadow: inset 0 1px 5px #ff4c4c55;
+    margin-top: 3rem;
+  }
+
+  #toTopBtn {
+    display: none;
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    background-color: #ff4c4c;
+    color: #fff;
+    border: none;
+    padding: 0.7rem 1.2rem;
+    border-radius: 50px;
+    font-size: 1.3rem;
+    cursor: pointer;
+    box-shadow: 0 0 15px #ff4c4c;
+    z-index: 200;
+    transition: opacity 0.4s ease;
+    opacity: 0;
+  }
+  #toTopBtn.show {
+    display: block;
+    opacity: 1;
+  }
+  #toTopBtn:hover {
+    background-color: #ff6b6b;
+  }
+
+  /* الرسوم المتحركة */
+  @keyframes slideDownFade {
+    from { opacity: 0; transform: translateY(-25px);}
+    to { opacity: 1; transform: translateY(0);}
+  }
+  @keyframes fadeIn {
+    from { opacity: 0;}
+    to { opacity: 1;}
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px);}
+    to { opacity: 1; transform: translateY(0);}
+  }
+
+  @media (max-width: 600px) {
+    header h1 {
+      font-size: 2rem;
+    }
+    nav {
+      gap: 8px;
+    }
+    nav a {
+      font-size: 0.9rem;
+      padding: 0.4rem 0.7rem;
+    }
+    main {
+      margin: 1rem;
+      padding: 1rem;
+      border-radius: 15px;
+    }
+    h2 {
+      font-size: 1.6rem;
+    }
+    .attack-card img {
+      width: 45px;
+      height: 45px;
+    }
+    .attack-card h3 {
+      font-size: 1.2rem;
+    }
+    .attack-card p {
+      font-size: 0.95rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>منصة الذكاء والأمن السيبراني</h1>
+  <p>تحليل الهجمات السيبرانية لفهم التهديدات والتصدي لها بفعالية.</p>
+</header>
+
+<nav>
+  <a href="index.html">الرئيسية</a>
+  <a href="ai.html">الذكاء الاصطناعي</a>
+  <a href="cybersecurity.html">الأمن السيبراني</a>
+  <a href="risks.html">مخاطر الإنترنت</a>
+  <a href="deep-learning.html">التعلم العميق</a>
+  <a href="cyber-attacks.html" class="active">تحليل الهجمات</a>
+  <a href="protection-tips.html">نصائح الحماية</a>
+  <a href="tech-news.html">أخبار التقنية</a>
+  <a href="blog.html">المدونة</a>
+
+  <a href="chatbot.html">الشات بوت</a>
+  <a href="contact.html">تواصل</a>
+  <a href="faq.html">الأسئلة الشائعة</a>
+    <a href="interactive-questions.html" class="active">الأسئلة التفاعلية</a>
+</nav>
+
+<main>
+  <h2>أنواع الهجمات السيبرانية وتحليلها</h2>
+  <p>في هذا القسم، نقدم تحليلاً لأبرز الهجمات السيبرانية التي تهدد الأمن الرقمي، مع شرح لأهدافها، طرقها، وكيفية الوقاية منها.</p>
+
+  <section class="attack-cards">
+    <div class="attack-card">
+      <img src="https://img.icons8.com/ios-filled/100/ff4c4c/phishing.png" alt="هجوم التصيد" loading="lazy"/>
+      <h3>هجوم التصيد (Phishing)</h3>
+      <p>هجوم يتم فيه خداع المستخدم لإدخال بياناته الحساسة مثل كلمات المرور من خلال رسائل مزيفة.</p>
+    </div>
+
+    <div class="attack-card">
+      <img src="https://img.icons8.com/ios-filled/100/ff4c4c/ransomware.png" alt="هجوم الفدية" loading="lazy"/>
+      <h3>هجوم الفدية (Ransomware)</h3>
+      <p>برمجيات خبيثة تقوم بتشفير ملفات المستخدم وتطلب فدية مقابل فك التشفير.</p>
+    </div>
+
+    <div class="attack-card">
+      <img src="https://img.icons8.com/ios-filled/100/ff4c4c/ddos.png" alt="هجوم الحرمان من الخدمة" loading="lazy"/>
+      <h3>هجوم الحرمان من الخدمة (DDoS)</h3>
+      <p>هجوم يستهدف تعطيل موقع أو خدمة عن طريق إغراقها بحركة مرور كبيرة وغير حقيقية.</p>
+    </div>
+
+    <div class="attack-card">
+      <img src="https://img.icons8.com/ios-filled/100/ff4c4c/malware.png" alt="البرمجيات الخبيثة" loading="lazy"/>
+      <h3>البرمجيات الخبيثة (Malware)</h3>
+      <p>برامج ضارة تهدف إلى سرقة المعلومات أو السيطرة على أنظمة المستخدم.</p>
+    </div>
+
+    <div class="attack-card">
+      <img src="https://img.icons8.com/ios-filled/100/ff4c4c/man-in-the-middle.png" alt="هجوم الوسيط" loading="lazy"/>
+      <h3>هجوم الوسيط (Man-in-the-Middle)</h3>
+      <p>هجوم يقوم فيه المهاجم بالتنصت واعتراض الاتصالات بين طرفين دون علمهما.</p>
+    </div>
+
+    <div class="attack-card">
+      <img src="https://img.icons8.com/ios-filled/100/ff4c4c/sql-injection.png" alt="حقن SQL" loading="lazy"/>
+      <h3>حقن SQL (SQL Injection)</h3>
+      <p>هجوم يستغل ثغرات في قواعد البيانات لإدخال أكواد ضارة واستغلالها.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  &copy; 2025 منصة الذكاء والأمن السيبراني. جميع الحقوق محفوظة.
+</footer>
+
+<button id="toTopBtn" aria-label="العودة لأعلى الصفحة" title="العودة لأعلى">↑</button>
+
+<script>
+  const toTopBtn = document.getElementById('toTopBtn');
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 300) {
+      toTopBtn.classList.add('show');
+    } else {
+      toTopBtn.classList.remove('show');
+    }
+    revealCards();
+  });
+  toTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  const attackCards = document.querySelectorAll('.attack-card');
+  function revealCards() {
+    const triggerBottom = window.innerHeight * 0.85;
+    attackCards.forEach(card => {
+      const cardTop = card.getBoundingClientRect().top;
+      if(cardTop < triggerBottom) {
+        card.classList.add('visible');
+      }
+    });
+  }
+  revealCards();
+</script>
+
+</body>
+</html>
+

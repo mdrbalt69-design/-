@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>التعلم العميق | منصة الذكاء والأمن السيبراني</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+  body {
+    margin: 0;
+    font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0b0033, #220066, #440099);
+    color: #eee;
+    direction: rtl;
+    line-height: 1.7;
+    overflow-x: hidden;
+    animation: fadeInBody 1.2s ease forwards;
+    transition: background 0.5s ease;
+  }
+
+  @keyframes fadeInBody {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  header {
+    padding: 2rem 1rem;
+    text-align: center;
+    background: rgba(0,0,0,0.75);
+    box-shadow: 0 0 15px #80f;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  header h1 {
+    font-size: 2.8rem;
+    color: #80f;
+    margin: 0;
+    text-shadow: 0 0 15px #80f;
+    animation: glow 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 15px #80f; }
+    to { text-shadow: 0 0 25px #c0aaff; }
+  }
+
+  nav {
+    background: #220066cc;
+    padding: 0.6rem 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    box-shadow: 0 0 15px #8055ffcc;
+  }
+  nav a {
+    color: #aaaaff;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 0.6rem 1.3rem;
+    border-radius: 12px;
+    transition: background 0.35s ease, color 0.35s ease, box-shadow 0.35s ease, transform 0.25s ease;
+    font-size: 1.1rem;
+    user-select: none;
+  }
+  nav a.active,
+  nav a:hover {
+    background: linear-gradient(45deg, #8055ff, #a188ff);
+    color: #000;
+    box-shadow: 0 0 18px #a188ff;
+    transform: translateY(-4px);
+  }
+
+  main {
+    max-width: 920px;
+    margin: 3rem auto 4rem;
+    padding: 2rem 2.5rem;
+    background: rgba(0,0,0,0.65);
+    border-radius: 20px;
+    box-shadow: 0 0 28px #8066ffcc;
+    animation: fadeInMain 1.4s ease forwards;
+  }
+
+  @keyframes fadeInMain {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h2 {
+    color: #a288ff;
+    margin-bottom: 1.5rem;
+    border-bottom: 3px solid #8055ff;
+    padding-bottom: 0.6rem;
+    font-size: 2.2rem;
+    text-shadow: 0 0 8px #a188ff;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.3s ease;
+  }
+  h2:hover {
+    color: #c0aaff;
+  }
+
+  p {
+    font-size: 1.2rem;
+    color: #d6d8ff;
+    margin-bottom: 1.6rem;
+    line-height: 1.8;
+  }
+
+  ul {
+    list-style-type: none;
+    padding-right: 25px;
+    margin-top: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease, padding-bottom 0.5s ease;
+  }
+  ul.expanded {
+    max-height: 1000px; /* كبير بما يكفي للعرض الكامل */
+    padding-bottom: 1.5rem;
+  }
+  ul li {
+    font-size: 1.18rem;
+    color: #c9c9ff;
+    background: rgba(128, 85, 255, 0.12);
+    margin-bottom: 1.3rem;
+    padding: 0.9rem 1.2rem;
+    border-radius: 14px;
+    position: relative;
+    transition: background 0.3s ease;
+    cursor: default;
+  }
+  ul li:hover {
+    background: rgba(168, 138, 255, 0.25);
+  }
+  ul li::before {
+    content: "▶";
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #b3a9ff;
+    font-weight: bold;
+    font-size: 1.2rem;
+  }
+
+  strong {
+    color: #d0cfff;
+  }
+
+  footer {
+    text-align: center;
+    padding: 1rem 1rem;
+    background: #220066cc;
+    color: #aaaaff;
+    font-size: 0.9rem;
+    box-shadow: inset 0 1px 7px #8000ff55;
+    margin-top: 3rem;
+  }
+
+  /* زر الرجوع للأعلى */
+  #backToTop {
+    position: fixed;
+    bottom: 25px;
+    left: 25px;
+    background: linear-gradient(45deg, #8055ff, #a188ff);
+    color: #000;
+    border: none;
+    padding: 0.7rem 1.2rem;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 0 12px #a188ff;
+    display: none;
+    font-weight: 700;
+    z-index: 110;
+    transition: background 0.3s ease;
+  }
+  #backToTop:hover {
+    background: linear-gradient(45deg, #a188ff, #8055ff);
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    main {
+      margin: 2rem 1rem 3rem;
+      padding: 1.5rem 1.5rem;
+    }
+    header h1 {
+      font-size: 2rem;
+    }
+    nav a {
+      font-size: 1rem;
+      padding: 0.5rem 1rem;
+    }
+    h2 {
+      font-size: 1.6rem;
+    }
+    p, ul li {
+      font-size: 1rem;
+      padding: 0.7rem 1rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>التعلم العميق</h1>
+</header>
+
+<nav>
+  <a href="index.html">الرئيسية</a>
+  <a href="ai.html">الذكاء الاصطناعي</a>
+  <a href="cybersecurity.html">الأمن السيبراني</a>
+  <a href="risks.html">مخاطر الإنترنت</a>
+  <a href="deep-learning.html" class="active">التعلم العميق</a>
+  <a href="cyber-attacks.html">تحليل الهجمات</a>
+  <a href="protection-tips.html">نصائح الحماية</a>
+  <a href="tech-news.html">أخبار التقنية</a>
+  <a href="blog.html">المدونة</a>
+
+  <a href="chatbot.html">الشات بوت</a>
+  <a href="contact.html">تواصل</a>
+    <a href="faq.html" class="active">الأسئلة الشائعة</a>
+      <a href="interactive-questions.html" class="active">الأسئلة التفاعلية</a>
+</nav>
+
+<main>
+  <h2 class="accordion-header">ما هو التعلم العميق؟</h2>
+  <p>
+    التعلم العميق هو فرع من فروع تعلم الآلة يستخدم الشبكات العصبية متعددة الطبقات لمحاكاة عمل الدماغ البشري في معالجة البيانات واتخاذ القرارات.
+  </p>
+  
+  <h2 class="accordion-header">كيف يعمل التعلم العميق؟</h2>
+  <p>
+    يعتمد التعلم العميق على بناء نماذج ضخمة من البيانات من خلال طبقات متكررة تسمح للنظام بالتعرف على الأنماط المعقدة وتحسين الأداء مع كل تدريب.
+  </p>
+  
+  <h2 class="accordion-header">تطبيقات التعلم العميق</h2>
+  <ul class="accordion-content">
+    <li>التعرف على الصوت والكلام</li>
+    <li>التعرف على الصور والفيديو</li>
+    <li>الترجمة الآلية</li>
+    <li>تشخيص الأمراض الطبية</li>
+  </ul>
+</main>
+
+<footer>
+  &copy; 2025 منصة الذكاء والأمن السيبراني. جميع الحقوق محفوظة.
+</footer>
+
+<button id="backToTop" title="الرجوع للأعلى">↑ الأعلى</button>
+
+<script>
+  // أكورديون لتطبيقات التعلم العميق
+  document.querySelectorAll('.accordion-header').forEach(header => {
+    header.addEventListener('click', () => {
+      // Toggle قائمة ul فقط عند "تطبيقات التعلم العميق"
+      if(header.nextElementSibling.tagName.toLowerCase() === 'ul') {
+        header.nextElementSibling.classList.toggle('expanded');
+      }
+    });
+  });
+
+  // زر الرجوع للأعلى
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) {
+      backToTop.style.display = 'block';
+    } else {
+      backToTop.style.display = 'none';
+    }
+  });
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // تدرج الخلفية متغير عند التمرير
+  window.addEventListener('scroll', () => {
+    const scrollPos = window.scrollY;
+    const maxScroll = document.body.scrollHeight - window.innerHeight;
+    const percent = Math.min(scrollPos / maxScroll, 1);
+    const colorStart = [11, 0, 51];   // #0b0033
+    const colorEnd = [68, 0, 153];    // #440099
+    const r = Math.round(colorStart[0] + percent * (colorEnd[0] - colorStart[0]));
+    const g = Math.round(colorStart[1] + percent * (colorEnd[1] - colorStart[1]));
+    const b = Math.round(colorStart[2] + percent * (colorEnd[2] - colorStart[2]));
+    document.body.style.background = `linear-gradient(135deg, rgb(${r},${g},${b}), #220066, #440099)`;
+  });
+</script>
+
+</body>
+</html>
+

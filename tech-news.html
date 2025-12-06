@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>أخبار التقنية | منصة الذكاء والأمن السيبراني</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #002244, #003366, #004c99);
+    color: #eee;
+    overflow-x: hidden;
+    animation: fadeBody 1s ease;
+    scroll-behavior: smooth;
+  }
+
+  @keyframes fadeBody {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  header {
+    padding: 2rem 1rem;
+    text-align: center;
+    background: rgba(0,0,0,0.6);
+    box-shadow: 0 0 25px #09f;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  header h1 {
+    font-size: 2.6rem;
+    color: #09f;
+    margin: 0;
+    text-shadow: 0 0 15px #09f, 0 0 25px #0af;
+    letter-spacing: 1px;
+  }
+
+  nav {
+    background: #0055aacc;
+    padding: 0.7rem 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    box-shadow: 0 0 15px #09f;
+  }
+
+  nav a {
+    color: #bfe0ff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.6rem 1rem;
+    border-radius: 12px;
+    transition: 0.3s;
+  }
+
+  nav a.active,
+  nav a:hover {
+    background: #09f;
+    color: #000;
+    transform: translateY(-4px);
+    box-shadow: 0 0 20px #09f;
+  }
+
+  /* شريط الأخبار المتحرك */
+  #news-ticker {
+    background: #012244;
+    color: #09f;
+    padding: 0.7rem 1rem;
+    font-weight: 600;
+    overflow: hidden;
+    position: relative;
+    white-space: nowrap;
+  }
+  #news-ticker span {
+    display: inline-block;
+    padding-left: 100%;
+    animation: ticker 20s linear infinite;
+  }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  main {
+    max-width: 950px;
+    margin: 2.5rem auto;
+    padding: 1.5rem;
+    background: rgba(0,0,0,0.55);
+    border-radius: 20px;
+    animation: fadeMain 1.2s ease;
+  }
+
+  @keyframes fadeMain {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  h2 {
+    color: #09f;
+    margin-bottom: 1.5rem;
+    border-bottom: 3px solid #09f;
+    padding-bottom: 0.5rem;
+    font-size: 2rem;
+    text-shadow: 0 0 10px #09f;
+  }
+
+  article {
+    margin-bottom: 1.7rem;
+    padding: 1rem;
+    background: rgba(0,0,40,0.4);
+    border-radius: 15px;
+    transition: 0.4s;
+    animation: fadeArticle 1s ease;
+    cursor: pointer;
+  }
+
+  @keyframes fadeArticle {
+    from { opacity: 0; transform: translateX(30px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  article:hover {
+    background: rgba(0,0,60,0.6);
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 0 25px #09f;
+  }
+
+  h3 {
+    margin: 0 0 0.5rem;
+    color: #aadfff;
+    font-size: 1.4rem;
+    text-shadow: 0 0 8px #09f;
+  }
+
+  p {
+    line-height: 1.7;
+    font-size: 1.1rem;
+    color: #d9f1ff;
+  }
+
+  footer {
+    text-align: center;
+    padding: 1.2rem;
+    background: #004c88cc;
+    color: #bfe0ff;
+    font-size: 0.9rem;
+    box-shadow: inset 0 1px 8px #09f;
+    margin-top: 3rem;
+  }
+
+  /* زر العودة للأعلى */
+  #toTopBtn {
+    display: none; /* مخفي افتراضياً */
+    position: fixed;
+    bottom: 30px;
+    left: 30px; /* لكون الموقع rtl */
+    background-color: #09f;
+    color: #000;
+    border: none;
+    padding: 0.7rem 1rem;
+    border-radius: 50px;
+    font-size: 1.3rem;
+    cursor: pointer;
+    box-shadow: 0 0 15px #09f;
+    z-index: 200;
+    transition: background-color 0.3s;
+  }
+  #toTopBtn:hover {
+    background-color: #0af;
+  }
+
+  /* Responsive تحسين للتجاوب */
+  @media (max-width: 600px) {
+    header h1 {
+      font-size: 2rem;
+    }
+    nav {
+      padding: 0.5rem;
+      gap: 8px;
+    }
+    nav a {
+      font-size: 0.9rem;
+      padding: 0.5rem 0.8rem;
+    }
+    main {
+      margin: 1rem;
+      padding: 1rem;
+      border-radius: 12px;
+    }
+    h2 {
+      font-size: 1.6rem;
+    }
+    article {
+      padding: 0.8rem;
+    }
+    h3 {
+      font-size: 1.2rem;
+    }
+    p {
+      font-size: 1rem;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>أخبار التقنية</h1>
+</header>
+
+<nav>
+  <a href="index.html">الرئيسية</a>
+  <a href="ai.html">الذكاء الاصطناعي</a>
+  <a href="cybersecurity.html">الأمن السيبراني</a>
+  <a href="risks.html">مخاطر الإنترنت</a>
+  <a href="deep-learning.html">التعلم العميق</a>
+  <a href="cyber-attacks.html">تحليل الهجمات</a>
+  <a href="protection-tips.html">نصائح الحماية</a>
+  <a href="tech-news.html" class="active">أخبار التقنية</a>
+  <a href="blog.html">المدونة</a>
+  <a href="videos.html">الفيديوهات</a>
+  <a href="chatbot.html">الشات بوت</a>
+  <a href="contact.html">تواصل</a>
+    <a href="faq.html" class="active">الأسئلة الشائعة</a>
+      <a href="interactive-questions.html" class="active">الأسئلة التفاعلية</a>
+</nav>
+
+<!-- شريط الأخبار المتحرك -->
+<div id="news-ticker" aria-label="شريط الأخبار التقنية المتحرك">
+  <span>
+    إطلاق نسخة جديدة من نظام تشغيل الذكاء الاصطناعي &nbsp;&nbsp;&bull;&nbsp;&nbsp; تزايد الهجمات السيبرانية في الربع الثالث من 2025 &nbsp;&nbsp;&bull;&nbsp;&nbsp; تطبيقات الذكاء الاصطناعي تدخل قطاع الصحة بشكل واسع &nbsp;&nbsp;&bull;&nbsp;&nbsp; تابعوا كل جديد معنا دائماً
+  </span>
+</div>
+
+<main>
+  <h2>آخر الأخبار التقنية</h2>
+
+  <article tabindex="0" role="article" aria-label="خبر: إطلاق نسخة جديدة من نظام تشغيل الذكاء الاصطناعي">
+    <h3>إطلاق نسخة جديدة من نظام تشغيل الذكاء الاصطناعي</h3>
+    <p>أعلنت شركة XYZ عن إطلاق نسخة متطورة من نظام تشغيل الذكاء الاصطناعي التي توفر تحسينات كبيرة في الأداء والأمان.</p>
+  </article>
+
+  <article tabindex="0" role="article" aria-label="خبر: تزايد الهجمات السيبرانية في الربع الثالث من 2025">
+    <h3>تزايد الهجمات السيبرانية في الربع الثالث من 2025</h3>
+    <p>كشفت تقارير الأمن السيبراني عن زيادة ملحوظة في عدد الهجمات الإلكترونية التي تستهدف البنية التحتية الحيوية.</p>
+  </article>
+
+  <article tabindex="0" role="article" aria-label="خبر: تطبيقات الذكاء الاصطناعي تدخل قطاع الصحة بشكل واسع">
+    <h3>تطبيقات الذكاء الاصطناعي تدخل قطاع الصحة بشكل واسع</h3>
+    <p>شهد قطاع الصحة تبنيًا واسعًا لتقنيات الذكاء الاصطناعي لتحسين دقة التشخيص وخدمة المرضى بشكل أفضل.</p>
+  </article>
+</main>
+
+<footer>
+  &copy; 2025 منصة الذكاء والأمن السيبراني. جميع الحقوق محفوظة.
+</footer>
+
+<!-- زر العودة للأعلى -->
+<button id="toTopBtn" aria-label="العودة لأعلى الصفحة">↑</button>
+
+<script>
+  // إظهار زر العودة للأعلى عند التمرير لأسفل
+  const toTopBtn = document.getElementById('toTopBtn');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) {
+      toTopBtn.style.display = 'block';
+    } else {
+      toTopBtn.style.display = 'none';
+    }
+  });
+
+  toTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الرئيسية | منصة الذكاء والأمن السيبراني</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #000000, #00332f, #00796b);
+    color: #e0f2f1;
+  }
+
+  /* ===== Header ===== */
+  header {
+    text-align: center;
+    padding: 3rem 1rem;
+    background: rgba(0,0,0,0.75);
+    box-shadow: 0 0 25px #00bfa5;
+  }
+  header h1 {
+    font-size: 3.2rem;
+    color: #00e5c2;
+    margin: 0;
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px #00e5c2;
+    animation: glow 2s infinite alternate;
+  }
+  @keyframes glow {
+    from { text-shadow: 0 0 5px #00e5c2; }
+    to { text-shadow: 0 0 20px #00e5c2; }
+  }
+
+  /* ===== Navigation ===== */
+  nav {
+    background: #00332fcc;
+    padding: 0.7rem 1rem;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  nav a {
+    color: #aaffaa;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.7rem 1.3rem;
+    border-radius: 10px;
+    transition: 0.3s;
+  }
+  nav a:hover, nav a.active {
+    background: #00bfa5;
+    color: #00332f;
+    box-shadow: 0 0 15px #00bfa5;
+  }
+
+  /* ===== Hero Section ===== */
+  .hero {
+    text-align: center;
+    padding: 4rem 1rem;
+  }
+  .hero h2 {
+    font-size: 2.6rem;
+    color: #00e5c2;
+    margin-bottom: 1rem;
+  }
+  .hero p {
+    font-size: 1.3rem;
+    max-width: 700px;
+    margin: auto;
+    color: #b2dfdb;
+  }
+
+  /* Moving text animation */
+  .slider {
+    margin-top: 2rem;
+    font-size: 1.4rem;
+    color: #00e5c2;
+    font-weight: bold;
+    height: 40px;
+    overflow: hidden;
+  }
+  .slider span {
+    display: block;
+    animation: slide 6s infinite;
+  }
+  @keyframes slide {
+    0% { transform: translateY(0); }
+    33% { transform: translateY(-40px); }
+    66% { transform: translateY(-80px); }
+    100% { transform: translateY(0); }
+  }
+
+  /* ===== Sections ===== */
+  section {
+    margin: 3rem auto;
+    max-width: 1000px;
+    background: rgba(0,0,0,0.55);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 0 25px #00bfa580;
+  }
+  section h3 {
+    color: #00e5c2;
+    font-size: 1.9rem;
+    border-bottom: 3px solid #00bfa5;
+    padding-bottom: 0.5rem;
+  }
+  section p {
+    font-size: 1.15rem;
+    color: #b2dfdb;
+  }
+
+  /* Buttons grid */
+  .grid {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+  }
+  .card {
+    padding: 1.3rem;
+    background: rgba(255,255,255,0.05);
+    border-left: 4px solid #00bfa5;
+    border-radius: 10px;
+    text-align: center;
+    transition: 0.3s;
+  }
+  .card:hover {
+    background: rgba(0,191,165,0.2);
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #00e5c2;
+  }
+  .card a {
+    color: #00e5c2;
+    font-size: 1.2rem;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  footer {
+    text-align: center;
+    padding: 1rem;
+    background: #00332fcc;
+    color: #aaffaa;
+    margin-top: 3rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>منصة الذكاء والأمن السيبراني</h1>
+</header>
+
+<nav>
+  <a href="index.html" class="active">الرئيسية</a>
+  <a href="ai.html">الذكاء الاصطناعي</a>
+  <a href="cybersecurity.html">الأمن السيبراني</a>
+  <a href="risks.html">مخاطر الإنترنت</a>
+  <a href="deep-learning.html">التعلم العميق</a>
+  <a href="cyber-attacks.html">تحليل الهجمات</a>
+  <a href="protection-tips.html">نصائح الحماية</a>
+  <a href="tech-news.html">أخبار التقنية</a>
+  <a href="blog.html">المدونة</a>
+  <a href="videos.html">الفيديوهات</a>
+  <a href="chatbot.html">الشات بوت</a>
+  <a href="questions.html">الأسئلة</a>
+  <a href="contact.html">تواصل</a>
+</nav>
+
+<div class="hero">
+  <h2>مرحبًا بك في منصتك المتخصصة في المستقبل الرقمي</h2>
+  <p>
+    كل ما تحتاجه عن الذكاء الاصطناعي، الأمن السيبراني، مخاطر الإنترنت، التعلم العميق،
+    تحليل الهجمات، الفيديوهات، الأخبار، المدونة، وأكثر!
+  </p>
+
+  <div class="slider">
+    <span>تعلم أحدث تقنيات الأمن السيبراني 🔐</span>
+    <span>اكتشف أسرار الذكاء الاصطناعي 🤖</span>
+    <span>احمِ نفسك من مخاطر الإنترنت ⚠️</span>
+  </div>
+</div>
+
+<section>
+  <h3>أقسام الموقع</h3>
+  <p>اختر القسم الذي تريد استكشافه داخل منصتنا:</p>
+
+  <div class="grid">
+    <div class="card"><a href="ai.html">الذكاء الاصطناعي</a></div>
+    <div class="card"><a href="cybersecurity.html">الأمن السيبراني</a></div>
+    <div class="card"><a href="risks.html">مخاطر الإنترنت</a></div>
+    <div class="card"><a href="deep-learning.html">التعلم العميق</a></div>
+    <div class="card"><a href="cyber-attacks.html">تحليل الهجمات</a></div>
+    <div class="card"><a href="protection-tips.html">نصائح الحماية</a></div>
+    <div class="card"><a href="tech-news.html">أخبار التقنية</a></div>
+    <div class="card"><a href="blog.html">المدونة</a></div>
+    <div class="card"><a href="videos.html">الفيديوهات</a></div>
+    <div class="card"><a href="chatbot.html">الشات بوت</a></div>
+    <div class="card"><a href="questions.html">الأسئلة</a></div>
+    <div class="card"><a href="contact.html">تواصل معنا</a></div>
+  </div>
+</section>
+
+<footer>
+  © 2025 منصة الذكاء والأمن السيبراني. جميع الحقوق محفوظة.
+</footer>
+
+</body>
+</html>
+
+
+

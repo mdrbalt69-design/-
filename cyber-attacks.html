@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>تحليل الهجمات السيبرانية | منصة الذكاء والأمن السيبراني</title>
+<style>
+  body {
+    margin: 0; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #330000, #660000, #990000);
+    color: #eee; 
+    direction: rtl;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+  header {
+    padding: 2rem 1rem; 
+    text-align: center; 
+    background: rgba(0,0,0,0.75);
+    box-shadow: 0 0 15px #f44;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  header h1 {
+    font-size: 2.5rem; 
+    color: #f44; 
+    margin: 0;
+    text-shadow: 0 0 10px #f44;
+    letter-spacing: 1px;
+  }
+  nav {
+    background: #660000cc; 
+    padding: 0.6rem 1rem;
+    display: flex; 
+    justify-content: center; 
+    gap: 15px; 
+    flex-wrap: wrap;
+    box-shadow: 0 0 15px #f44;
+  }
+  nav a {
+    color: #ffaaaa; 
+    text-decoration: none;
+    font-weight: 600; 
+    padding: 0.5rem 1rem; 
+    border-radius: 10px;
+    transition: background 0.3s, transform 0.3s;
+  }
+  nav a.active, nav a:hover {
+    background: #f44; 
+    color: #000; 
+    box-shadow: 0 0 20px #f44;
+    transform: translateY(-4px);
+  }
+
+  /* شريط الأخبار المتحرك */
+  #news-ticker {
+    background: #440000;
+    color: #ff6666;
+    padding: 0.7rem 1rem;
+    font-weight: 600;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+  }
+  #news-ticker span {
+    display: inline-block;
+    padding-left: 100%;
+    animation: ticker 20s linear infinite;
+  }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  main {
+    max-width: 960px; 
+    margin: 2rem auto; 
+    padding: 1.5rem;
+    background: rgba(0,0,0,0.65); 
+    border-radius: 20px;
+    box-shadow: 0 0 25px #f44;
+    animation: fadeMain 1.2s ease;
+  }
+  @keyframes fadeMain {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  h2 {
+    color: #f44; 
+    margin-bottom: 1.5rem; 
+    border-bottom: 3px solid #f44;
+    padding-bottom: 0.5rem;
+    font-size: 2rem;
+    text-shadow: 0 0 10px #f44;
+  }
+
+  /* تصميم البطاقات */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .card {
+    background: rgba(70,0,0,0.75);
+    border-radius: 15px;
+    padding: 1rem 1.2rem;
+    box-shadow: 0 0 15px #f44;
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    cursor: default;
+  }
+  .card:hover {
+    background: rgba(110,0,0,0.95);
+    transform: translateY(-8px);
+    box-shadow: 0 0 30px #f55;
+  }
+  .card h3 {
+    margin-top: 0;
+    color: #ff6f6f;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-shadow: 0 0 8px #f44;
+  }
+  .card p {
+    color: #ffbbbb;
+    line-height: 1.6;
+    font-size: 1.1rem;
+    margin-top: 0.5rem;
+  }
+  /* أيقونات بسيطة */
+  .icon {
+    font-size: 1.8rem;
+  }
+
+  p.analysis {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: #ffcccc;
+    background: rgba(70,0,0,0.85);
+    padding: 1rem;
+    border-radius: 15px;
+    box-shadow: 0 0 15px #f44;
+  }
+
+  footer {
+    text-align: center; 
+    padding: 1rem;
+    background: #660000cc; 
+    color: #ffaaaa; 
+    font-size: 0.9rem;
+    box-shadow: inset 0 1px 5px #f40505;
+    margin-top: 3rem;
+  }
+
+  /* زر العودة للأعلى */
+  #toTopBtn {
+    display: none; 
+    position: fixed;
+    bottom: 30px;
+    left: 30px; /* للـ RTL */
+    background-color: #f44;
+    color: #000;
+    border: none;
+    padding: 0.7rem 1.2rem;
+    border-radius: 50px;
+    font-size: 1.3rem;
+    cursor: pointer;
+    box-shadow: 0 0 15px #f44;
+    z-index: 200;
+    transition: background-color 0.3s;
+  }
+  #toTopBtn:hover {
+    background-color: #ff5555;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    header h1 {
+      font-size: 2rem;
+    }
+    nav {
+      padding: 0.5rem;
+      gap: 8px;
+    }
+    nav a {
+      font-size: 0.9rem;
+      padding: 0.5rem 0.8rem;
+    }
+    main {
+      margin: 1rem;
+      padding: 1rem;
+      border-radius: 12px;
+    }
+    h2 {
+      font-size: 1.6rem;
+    }
+    .card h3 {
+      font-size: 1.2rem;
+    }
+    .card p {
+      font-size: 1rem;
+    }
+    p.analysis {
+      font-size: 1rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>تحليل الهجمات السيبرانية</h1>
+</header>
+
+<nav>
+  <a href="index.html">الرئيسية</a>
+  <a href="ai.html">الذكاء الاصطناعي</a>
+  <a href="cybersecurity.html">الأمن السيبراني</a>
+  <a href="risks.html">مخاطر الإنترنت</a>
+  <a href="deep-learning.html">التعلم العميق</a>
+  <a href="cyber-attacks.html" class="active">تحليل الهجمات</a>
+  <a href="protection-tips.html">نصائح الحماية</a>
+  <a href="tech-news.html">أخبار التقنية</a>
+  <a href="blog.html">المدونة</a>
+
+  <a href="chatbot.html">الشات بوت</a>
+  <a href="contact.html">تواصل</a>
+    <a href="faq.html" class="active">الأسئلة الشائعة</a>
+      <a href="interactive-questions.html" class="active">الأسئلة التفاعلية</a>
+</nav>
+
+<!-- شريط الأخبار المتحرك -->
+<div id="news-ticker" aria-label="شريط الأخبار التقنية المتحرك">
+  <span>
+    تحذير من زيادة هجمات البرمجيات الخبيثة &nbsp;&nbsp;&bull;&nbsp;&nbsp; تحديثات أمنية هامة للأنظمة الحكومية &nbsp;&nbsp;&bull;&nbsp;&nbsp; أدوات تحليل متقدمة للهجمات السيبرانية الجديدة &nbsp;&nbsp;&bull;&nbsp;&nbsp; تابعوا أحدث التحليلات يوميًا
+  </span>
+</div>
+
+<main>
+  <h2>أنواع الهجمات السيبرانية الشائعة</h2>
+  <div class="cards" role="list">
+
+    <article class="card" role="listitem" tabindex="0" aria-label="هجمات رفض الخدمة DDoS">
+      <h3><span class="icon">🚫</span> هجمات رفض الخدمة (DDoS)</h3>
+      <p>إغراق الخوادم بحركة مرور كبيرة لتعطيلها.</p>
+    </article>
+
+    <article class="card" role="listitem" tabindex="0" aria-label="البرمجيات الخبيثة">
+      <h3><span class="icon">🦠</span> البرمجيات الخبيثة</h3>
+      <p>فيروسات، ديدان، وبرامج الفدية التي تسبب أضرارًا كبيرة.</p>
+    </article>
+
+    <article class="card" role="listitem" tabindex="0" aria-label="الاختراقات">
+      <h3><span class="icon">🔓</span> الاختراقات</h3>
+      <p>الوصول غير المصرح به للأنظمة بهدف سرقة أو تدمير البيانات.</p>
+    </article>
+
+    <article class="card" role="listitem" tabindex="0" aria-label="التصيد الاحتيالي">
+      <h3><span class="icon">🎣</span> التصيد الاحتيالي</h3>
+      <p>استخدام رسائل مزيفة لخداع المستخدمين للكشف عن معلومات حساسة.</p>
+    </article>
+
+  </div>
+
+  <h2>كيفية تحليل الهجمات</h2>
+  <p class="analysis">
+    تحليل الهجمات يتطلب جمع الأدلة الرقمية، مراقبة حركة الشبكة، وفهم أساليب الهجوم لتحديد مصدره ونوعه، ومن ثم اتخاذ الإجراءات المناسبة لمنعه مستقبلاً.
+  </p>
+</main>
+
+<footer>
+  &copy; 2025 منصة الذكاء والأمن السيبراني. جميع الحقوق محفوظة.
+</footer>
+
+<!-- زر العودة للأعلى -->
+<button id="toTopBtn" aria-label="العودة لأعلى الصفحة">↑</button>
+
+<script>
+  // إظهار زر العودة للأعلى عند التمرير لأسفل
+  const toTopBtn = document.getElementById('toTopBtn');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) {
+      toTopBtn.style.display = 'block';
+    } else {
+      toTopBtn.style.display = 'none';
+    }
+  });
+  toTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>
